@@ -1,0 +1,62 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  features?: string[];
+  image?: string;
+}
+
+const { title, description, icon, features = [], image } = Astro.props;
+---
+
+<article class="group relative flex flex-col rounded-3xl overflow-hidden border border-slate-100 bg-white hover:border-sky-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
+  {image && (
+    <div class="relative h-44 overflow-hidden" aria-hidden="true">
+      <img
+        src={image}
+        alt=""
+        class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+        loading="lazy"
+        width="600"
+        height="176"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+    </div>
+  )}
+
+  <div class="flex flex-col flex-1 p-6">
+    <!-- Icon + title -->
+    <div class="flex items-start gap-4 mb-3">
+      <div
+        class="size-12 rounded-2xl flex items-center justify-center shrink-0 bg-sky-50 text-sky-600"
+        aria-hidden="true"
+      >
+        <Fragment set:html={icon} />
+      </div>
+      <div>
+        <h3
+          class="text-lg font-bold text-slate-900 leading-snug"
+          style="font-family: var(--font-heading)"
+        >
+          {title}
+        </h3>
+      </div>
+    </div>
+
+    <p class="text-sm text-slate-600 leading-relaxed mb-4">{description}</p>
+
+    {features.length > 0 && (
+      <ul class="mt-auto flex flex-col gap-1.5" role="list">
+        {features.map(feature => (
+          <li class="flex items-center gap-2 text-sm text-slate-700">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4 text-teal-500 shrink-0" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+            </svg>
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>

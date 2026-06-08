@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #F8FAFC;
+  --color-brand-primary: #0EA5E9;
+  --color-brand-primary-dark: #0284C7;
+  --color-brand-secondary: #14B8A6;
+  --color-brand-secondary-dark: #0D9488;
+  --color-brand-emergency: #EF4444;
+  --color-brand-emergency-dark: #DC2626;
+  --color-brand-text: #0F172A;
+  --color-brand-text-muted: #64748B;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-border: #E2E8F0;
+
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-brand-text);
+    background-color: var(--color-brand-bg);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);
+  }
+}

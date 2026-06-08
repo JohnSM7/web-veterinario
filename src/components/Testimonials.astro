@@ -1,0 +1,121 @@
+---
+const testimonials = [
+  {
+    name: 'Laura Sánchez',
+    pet: 'Dueña de Max, Golden Retriever',
+    avatar: 'LS',
+    rating: 5,
+    text: 'Llevé a Max de urgencias a las 2 de la mañana y fueron increíbles. Atención rápida, profesional y sobre todo muy cariñosos con él. No podría estar más agradecida. Ya no voy a ningún otro veterinario.',
+    location: 'Móstoles',
+  },
+  {
+    name: 'Carlos Fernández',
+    pet: 'Dueño de Luna, gata persa',
+    avatar: 'CF',
+    rating: 5,
+    text: 'El trato fear-free es real. Mi gata Luna siempre odiaba ir al veterinario, pero aquí la tratan de una manera tan especial que llega tranquila. Los análisis del laboratorio propio fueron rapidísimos.',
+    location: 'Alcorcón',
+  },
+  {
+    name: 'Ana Martínez',
+    pet: 'Dueña de Bruno, Bulldog Francés',
+    avatar: 'AM',
+    rating: 5,
+    text: 'Bruno necesitó una operación de urgencia y el equipo de cirugía fue extraordinario. La Dra. González nos explicó todo con detalle y nos llamó durante la recuperación. Profesionalismo al 100%.',
+    location: 'Leganés',
+  },
+  {
+    name: 'Roberto Gómez',
+    pet: 'Dueño de Nala, Border Collie',
+    avatar: 'RG',
+    rating: 5,
+    text: 'Llevamos a Nala desde hace 3 años y siempre una atención impecable. La peluquería es genial, salen súper contentos. Y el precio está muy bien para la calidad que ofrecen.',
+    location: 'Móstoles',
+  },
+  {
+    name: 'Patricia Ruiz',
+    pet: 'Dueña de Mimi, gata siamesa',
+    avatar: 'PR',
+    rating: 5,
+    text: 'Trabajamos con seguro y la gestión fue perfecta. No tuve que hacer nada, ellos se encargaron de todo con la aseguradora. Los diagnósticos por imagen fueron clave para detectar el problema de Mimi.',
+    location: 'Fuenlabrada',
+  },
+  {
+    name: 'David Torres',
+    pet: 'Dueño de Rocky, Pastor Alemán',
+    avatar: 'DT',
+    rating: 5,
+    text: 'Impresionante instalaciones y mejor equipo humano. Rocky tiene un problema dermatológico crónico y aquí por fin encontramos el tratamiento adecuado. La Dra. López es una crack.',
+    location: 'Móstoles',
+  },
+];
+---
+
+<section id="opiniones" class="py-20 lg:py-28 bg-white" aria-labelledby="testimonials-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <span class="inline-block text-teal-600 text-sm font-semibold uppercase tracking-widest mb-3">
+        Opiniones Reales
+      </span>
+      <h2
+        id="testimonials-heading"
+        class="text-3xl sm:text-4xl font-extrabold text-slate-900 text-balance mb-4"
+        style="font-family: var(--font-heading)"
+      >
+        Lo que dicen los "pet parents"
+      </h2>
+      <p class="max-w-2xl mx-auto text-lg text-slate-600 leading-relaxed mb-6">
+        Más de 500 familias de Móstoles y la zona sur de Madrid confían en nosotros.
+      </p>
+      <!-- Aggregate rating -->
+      <div class="inline-flex items-center gap-3 bg-amber-50 border border-amber-100 rounded-full px-5 py-2.5">
+        <div class="flex items-center gap-0.5" aria-label="Valoración: 5 de 5 estrellas">
+          {[1,2,3,4,5].map(() => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#F59E0B" class="size-5" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd" />
+            </svg>
+          ))}
+        </div>
+        <span class="text-amber-800 font-bold text-sm">5.0</span>
+        <span class="text-slate-500 text-sm">· +500 reseñas en Google</span>
+      </div>
+    </div>
+
+    <!-- Testimonials grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+      {testimonials.map(t => (
+        <article class="flex flex-col p-6 bg-slate-50 rounded-3xl border border-slate-100 hover:border-sky-100 hover:bg-white hover:shadow-lg transition-all duration-200">
+          <!-- Stars -->
+          <div class="flex items-center gap-0.5 mb-4" aria-label={`Valoración: ${t.rating} de 5 estrellas`}>
+            {Array.from({ length: t.rating }).map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#F59E0B" class="size-4" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd" />
+              </svg>
+            ))}
+          </div>
+
+          <!-- Quote -->
+          <blockquote class="flex-1 text-slate-700 text-sm leading-relaxed mb-5 italic">
+            "{t.text}"
+          </blockquote>
+
+          <!-- Author -->
+          <footer class="flex items-center gap-3">
+            <div
+              class="size-10 rounded-full gradient-primary flex items-center justify-center text-white text-xs font-bold shrink-0"
+              aria-hidden="true"
+            >
+              {t.avatar}
+            </div>
+            <div>
+              <cite class="not-italic text-sm font-bold text-slate-900">{t.name}</cite>
+              <div class="text-xs text-slate-500">{t.pet} · {t.location}</div>
+            </div>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

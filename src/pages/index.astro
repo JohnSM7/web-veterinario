@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EmergencyBanner from '../components/EmergencyBanner.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import WhyUs from '../components/WhyUs.astro';
+import Team from '../components/Team.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaSection from '../components/CtaSection.astro';
+import Location from '../components/Location.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+---
+
+<Layout
+  title="Clínica Veterinaria Patas y Bigotes | Móstoles · Urgencias 24h"
+  description="Clínica veterinaria en Móstoles (Madrid). Urgencias 24h, medicina preventiva, cirugía avanzada, diagnóstico por imagen y peluquería fear-free. Llama al 600 000 111."
+>
+  <!-- Top emergency bar -->
+  <EmergencyBanner />
+
+  <!-- Sticky navigation -->
+  <Navbar />
+
+  <main id="main-content">
+    <!-- Skip to main content for keyboard users -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:px-4 focus:py-2 focus:bg-sky-600 focus:text-white focus:text-sm focus:font-semibold"
+    >
+      Ir al contenido principal
+    </a>
+
+    <!-- 1. Hero -->
+    <Hero />
+
+    <!-- 2. Services -->
+    <Services />
+
+    <!-- 3. Why Us + Stats -->
+    <WhyUs />
+
+    <!-- 4. Team -->
+    <Team />
+
+    <!-- 5. Testimonials / Social Proof -->
+    <Testimonials />
+
+    <!-- 6. CTA Final -->
+    <CtaSection />
+
+    <!-- 7. Location -->
+    <Location />
+  </main>
+
+  <!-- Footer -->
+  <Footer />
+
+  <!-- Floating WhatsApp button (mobile) -->
+  <a
+    href="https://wa.me/34600123456?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20una%20cita"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-5 right-5 z-50 size-14 bg-green-500 hover:bg-green-400 rounded-full shadow-2xl flex items-center justify-center text-white transition-all duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-400 lg:hidden"
+    aria-label="Contactar por WhatsApp"
+  >
+    <WhatsAppIcon class="size-7" />
+  </a>
+</Layout>
