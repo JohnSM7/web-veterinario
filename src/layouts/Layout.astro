@@ -89,5 +89,64 @@ const {
   </head>
   <body class="antialiased">
     <slot />
+
+    <!-- Scroll-reveal + animated counters -->
+    <script>
+      // Activa el sistema de animaciones (sin esto el contenido es siempre visible)
+      document.body.classList.add('js-ready');
+
+      // ── Scroll-reveal ──────────────────────────────────────────────
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // ── Animated counters ─────────────────────────────────────────
+      function animateCounter(el: HTMLElement) {
+        const raw = el.dataset.target ?? '';
+        const isPlus = raw.startsWith('+');
+        const num = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+        if (isNaN(num)) return;
+
+        const suffix = raw.replace(/[0-9+]/g, '');
+        const duration = 1400;
+        const start = performance.now();
+
+        const tick = (now: number) => {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // ease-out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * num);
+          el.textContent = (isPlus ? '+' : '') + current + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+      }
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target as HTMLElement);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      document.querySelectorAll('.stat-number[data-target]').forEach(el => counterObserver.observe(el));
+    </script>
   </body>
 </html>

@@ -5,38 +5,47 @@ export interface Props {
   icon: string;
   features?: string[];
   image?: string;
+  index?: number;
 }
 
-const { title, description, icon, features = [], image } = Astro.props;
+const { title, description, icon, features = [], image, index = 0 } = Astro.props;
+const delay = index * 0.08;
 ---
 
-<article class="group relative flex flex-col rounded-3xl overflow-hidden border border-slate-100 bg-white hover:border-sky-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
+<article
+  class:list={['reveal card-gradient-border group relative flex flex-col rounded-3xl overflow-hidden bg-white border border-slate-100 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-sky-100/50', `stagger-${index + 1}`]}
+  style={`transition-delay: ${delay}s`}
+>
   {image && (
-    <div class="relative h-44 overflow-hidden" aria-hidden="true">
+    <div class="relative h-48 overflow-hidden" aria-hidden="true">
       <img
         src={image}
         alt=""
-        class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+        class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
         loading="lazy"
         width="600"
-        height="176"
+        height="192"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+      <!-- Gradient overlay más dramático -->
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent"></div>
+      <!-- Accent color bar en imagen -->
+      <div class="absolute bottom-0 left-0 right-0 h-0.5" style="background: linear-gradient(90deg, #0EA5E9, #14B8A6)"></div>
     </div>
   )}
 
   <div class="flex flex-col flex-1 p-6">
-    <!-- Icon + title -->
+    <!-- Icono + título -->
     <div class="flex items-start gap-4 mb-3">
       <div
-        class="size-12 rounded-2xl flex items-center justify-center shrink-0 bg-sky-50 text-sky-600"
+        class="size-12 rounded-2xl flex items-center justify-center shrink-0 text-sky-600 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3"
+        style="background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);"
         aria-hidden="true"
       >
         <Fragment set:html={icon} />
       </div>
-      <div>
+      <div class="pt-1">
         <h3
-          class="text-lg font-bold text-slate-900 leading-snug"
+          class="text-base font-bold text-slate-900 leading-snug group-hover:text-sky-700 transition-colors duration-200"
           style="font-family: var(--font-heading)"
         >
           {title}
@@ -44,16 +53,14 @@ const { title, description, icon, features = [], image } = Astro.props;
       </div>
     </div>
 
-    <p class="text-sm text-slate-600 leading-relaxed mb-4">{description}</p>
+    <p class="text-sm text-slate-500 leading-relaxed mb-4">{description}</p>
 
     {features.length > 0 && (
-      <ul class="mt-auto flex flex-col gap-1.5" role="list">
+      <ul class="mt-auto flex flex-col gap-1.5 pt-3 border-t border-slate-50" role="list">
         {features.map(feature => (
-          <li class="flex items-center gap-2 text-sm text-slate-700">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4 text-teal-500 shrink-0" aria-hidden="true">
-              <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
-            </svg>
-            <span>{feature}</span>
+          <li class="flex items-center gap-2 text-xs text-slate-600 font-medium">
+            <span class="size-1.5 rounded-full bg-teal-400 shrink-0" aria-hidden="true"></span>
+            {feature}
           </li>
         ))}
       </ul>

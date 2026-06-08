@@ -21,14 +21,14 @@ const services = [
     description: 'Rayos X digitales, ecografías y laboratorio propio para un diagnóstico rápido y preciso sin esperas innecesarias.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6"><path d="M6 3a3 3 0 0 0-3 3v1.5a.75.75 0 0 0 1.5 0V6A1.5 1.5 0 0 1 6 4.5h1.5a.75.75 0 0 0 0-1.5H6ZM16.5 3a.75.75 0 0 0 0 1.5H18A1.5 1.5 0 0 1 19.5 6v1.5a.75.75 0 0 0 1.5 0V6a3 3 0 0 0-3-3h-1.5ZM12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5ZM4.5 13.5a.75.75 0 0 0-1.5 0V18a3 3 0 0 0 3 3h1.5a.75.75 0 0 0 0-1.5H6A1.5 1.5 0 0 1 4.5 18v-4.5ZM19.5 13.5a.75.75 0 0 0-1.5 0V18a1.5 1.5 0 0 1-1.5 1.5h-1.5a.75.75 0 0 0 0 1.5H18a3 3 0 0 0 3-3v-4.5Z" /></svg>`,
     features: ['Radiología digital', 'Ecografías abdominales y cardiacas', 'Laboratorio en clínica', 'Resultados en 30 minutos'],
-    image: 'https://images.unsplash.com/photo-1548767797-d8c844163c4a?q=80&w=600&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1583511655826-05700d52f4d9?q=80&w=600&auto=format&fit=crop',
   },
   {
     title: 'Peluquería Fear-Free',
     description: 'Sesiones de peluquería y estética diseñadas para minimizar el estrés en perros y gatos. Técnicas especializadas y ambiente tranquilo.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5Z" clip-rule="evenodd" /></svg>`,
     features: ['Baño y corte profesional', 'Técnicas anti-estrés', 'Tratamientos de pelo', 'Revisión de oídos y uñas'],
-    image: 'https://images.unsplash.com/photo-1537151608804-ea2d11964293?q=80&w=600&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1625316708582-7c38734be31d?q=80&w=600&auto=format&fit=crop',
   },
   {
     title: 'Medicina Interna',
@@ -47,30 +47,31 @@ const services = [
 ];
 ---
 
-<section id="servicios" class="py-20 lg:py-28 bg-slate-50" aria-labelledby="services-heading">
+<section id="servicios" class="py-20 lg:py-28 mesh-bg" aria-labelledby="services-heading">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section header -->
-    <div class="text-center mb-14">
-      <span class="inline-block text-sky-600 text-sm font-semibold uppercase tracking-widest mb-3">
+    <div class="text-center mb-14 reveal">
+      <span class="inline-flex items-center gap-2 bg-sky-50 text-sky-600 border border-sky-100 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+        <span class="size-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
         Nuestros Servicios
       </span>
       <h2
         id="services-heading"
-        class="text-3xl sm:text-4xl font-extrabold text-slate-900 text-balance mb-4"
+        class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 text-balance mb-4"
         style="font-family: var(--font-heading)"
       >
-        Todo lo que tu mascota necesita, en un solo lugar
+        Todo lo que tu mascota<br class="hidden sm:block"/> necesita, en un solo lugar
       </h2>
-      <p class="max-w-2xl mx-auto text-lg text-slate-600 leading-relaxed">
-        Ofrecemos atención veterinaria integral con los más altos estándares de calidad y bienestar animal.
+      <p class="max-w-2xl mx-auto text-lg text-slate-500 leading-relaxed">
+        Atención veterinaria integral con los más altos estándares de calidad y bienestar animal.
       </p>
     </div>
 
     <!-- Services grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-      {services.map(service => (
-        <ServiceCard {...service} />
+      {services.map((service, i) => (
+        <ServiceCard {...service} index={i} />
       ))}
     </div>
 

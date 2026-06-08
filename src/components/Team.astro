@@ -44,8 +44,8 @@ const team = [
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-      {team.map(member => (
-        <article class="group bg-white rounded-3xl overflow-hidden border border-slate-100 hover:border-sky-100 hover:shadow-xl transition-all duration-200 hover:-translate-y-1">
+      {team.map((member, i) => (
+        <article class:list={['reveal group bg-white rounded-3xl overflow-hidden border border-slate-100 hover:border-sky-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 card-gradient-border', `stagger-${i+1}`]}>
           <div class="relative h-64 overflow-hidden" aria-hidden="true">
             <img
               src={member.image}

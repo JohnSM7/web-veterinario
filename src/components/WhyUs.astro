@@ -66,25 +66,32 @@ const stats = [
       </p>
     </div>
 
-    <!-- Stats bar -->
+    <!-- Stats bar con glassmorphism -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-      {stats.map(stat => (
-        <div class="text-center bg-gradient-to-br from-sky-50 to-teal-50 rounded-2xl p-5 border border-sky-100">
-          <div class="text-3xl sm:text-4xl font-extrabold text-sky-600 mb-1" style="font-family: var(--font-heading)">{stat.value}</div>
-          <div class="text-sm text-slate-600 font-medium">{stat.label}</div>
+      {stats.map((stat, i) => (
+        <div class:list={['reveal group text-center rounded-3xl p-6 border relative overflow-hidden cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-xl', `stagger-${i+1}`]}
+          style="background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%); border-color: #bae6fd;">
+          <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style="background: linear-gradient(135deg, rgba(14,165,233,0.08), rgba(20,184,166,0.08));"></div>
+          <div
+            class="stat-number relative text-4xl sm:text-5xl font-extrabold mb-1"
+            style={`font-family: var(--font-heading); background: linear-gradient(135deg, #0EA5E9, #14B8A6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;`}
+            data-target={stat.value}
+          >{stat.value}</div>
+          <div class="relative text-sm text-slate-600 font-semibold">{stat.label}</div>
         </div>
       ))}
     </div>
 
     <!-- Reasons grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {reasons.map(reason => (
-        <div class="flex gap-4 p-6 rounded-2xl border border-slate-100 hover:border-slate-200 hover:shadow-md transition-all duration-200 bg-white">
-          <div class:list={['size-14 rounded-2xl flex items-center justify-center shrink-0', reason.color]} aria-hidden="true">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {reasons.map((reason, i) => (
+        <div class:list={['reveal group flex gap-4 p-6 rounded-2xl border border-slate-100 hover:border-sky-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white card-gradient-border', `stagger-${i+1}`]}>
+          <div class:list={['size-14 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3', reason.color]} aria-hidden="true">
             <Fragment set:html={reason.icon} />
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading)">
+            <h3 class="text-base font-bold text-slate-900 mb-1.5 group-hover:text-sky-700 transition-colors duration-200" style="font-family: var(--font-heading)">
               {reason.title}
             </h3>
             <p class="text-sm text-slate-600 leading-relaxed">{reason.description}</p>
